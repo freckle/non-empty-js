@@ -34,7 +34,7 @@
     "eslint": "^10.17.0",
     "expect-type": "^1.4.0",
     "knip": "^6.56.0",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
