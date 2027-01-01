@@ -42,26 +42,22 @@ export function mapOnNonEmpty<T, U>(
   return fromJust(mkNonEmpty(nonEmpty.map(f)), 'Array that should have been non-empty was empty')
 }
 
-export function lastOnNonEmpty<T>(array: NonEmptyArray<T>): T {
-  const lastElem = array[array.length - 1]
-  if (lastElem === undefined) {
+function elementAt<T>(array: NonEmptyArray<T>, index: number): T {
+  // A present element can itself be undefined when T includes undefined.
+  if (!(index in array)) {
     throw new TypeError(
       "This definitely shouldn't happen! The types declare this array to be non-empty"
     )
-  } else {
-    return lastElem
   }
+  return array[index]
+}
+
+export function lastOnNonEmpty<T>(array: NonEmptyArray<T>): T {
+  return elementAt(array, array.length - 1)
 }
 
 export function headOnNonEmpty<T>(array: NonEmptyArray<T>): T {
-  const firstElem = array[0]
-  if (firstElem === undefined) {
-    throw new TypeError(
-      "This definitely shouldn't happen! The types declare this array to be non-empty"
-    )
-  } else {
-    return firstElem
-  }
+  return elementAt(array, 0)
 }
 
 export function tailOnNonEmpty<T>(array: NonEmptyArray<T>): Array<T> {

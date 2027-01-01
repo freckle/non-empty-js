@@ -101,6 +101,11 @@ describe('NonEmpty', () => {
       expect(res).toEqual(2)
     })
 
+    test('returns undefined for a present last element', () => {
+      const values = mkNonEmptyFromLast<number | undefined>([1], undefined)
+      expect(lastOnNonEmpty(values)).toBeUndefined()
+    })
+
     test('should throw an error when trying to get the last element on an empty array', () => {
       const invalidNEArr = [] as unknown as NonEmptyArray<number>
       expect(() => lastOnNonEmpty(invalidNEArr)).toThrow()
@@ -114,10 +119,22 @@ describe('NonEmpty', () => {
       expect(res).toEqual(1)
     })
 
+    test('returns undefined for a present head and preserves the tail when splitting', () => {
+      const values = mkNonEmptyFromHead<number | undefined>(undefined, [2])
+      expect(headOnNonEmpty(values)).toBeUndefined()
+      expect(unconsOnNonEmpty(values)).toStrictEqual([undefined, [2]])
+    })
+
     test('should throw an error when trying to get the first element on an empty array', () => {
       const invalidNEArr = [] as unknown as NonEmptyArray<number>
       expect(() => headOnNonEmpty(invalidNEArr)).toThrow()
     })
+  })
+
+  test('rejects missing indices in a sparse array', () => {
+    const values = mkNonEmptyFromJust(new Array<number>(1))
+    expect(() => headOnNonEmpty(values)).toThrow(TypeError)
+    expect(() => lastOnNonEmpty(values)).toThrow(TypeError)
   })
 
   describe('tailOnNonEmpty', () => {
